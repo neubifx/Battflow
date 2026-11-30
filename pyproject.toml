@@ -7,7 +7,7 @@ name = "battflow"
 version = "1.0.0"
 description = "Automated workflow for battery electrolyte simulations"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = "==3.11.*"
 authors = [
     { name = "Neubi Xavier" }
 ]
