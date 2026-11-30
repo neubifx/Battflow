@@ -1,23 +1,30 @@
-# tests/test_invalid_solute.py
+"""Tests for solute ion validation in Battflow."""
+
+from types import SimpleNamespace
 
 import pytest
 
-def validate_solute(solute_ion):
+from battflow.md_analysis import setup_mda_analysis
 
-    ion_resnames = {
-        "li": "LI",
-        "k": "K",
-        "na": "NA",
-        "ca": "CA",
-        "zn": "ZN",
-    }
 
-    solute_ion = solute_ion.lower()
+@pytest.mark.parametrize("solute_ion", ["mg", "MG", "invalid"])
+def test_invalid_solute(monkeypatch, tmp_path, solute_ion):
+    """Check that Battflow rejects unsupported solute ions."""
 
-    if solute_ion not in ion_resnames:
-        raise ValueError(f"Unsupported solute ion: {solute_ion}")
+    mock_universe = SimpleNamespace(
+        residues=SimpleNamespace(resnames=[])
+    )
 
-def test_invalid_solute():
+    monkeypatch.setattr(
+        "battflow.md_analysis.mda.Universe",
+        lambda *args, **kwargs: mock_universe
+    )
 
-    with pytest.raises(ValueError):
-        validate_solute("mg")
+    with pytest.raises(ValueError, match="Unsupported solute ion"):
+        setup_mda_analysis(
+            md_prod_path=tmp_path,
+            mols=[],
+            ans=[],
+            solute_ion=solute_ion,
+        )
+
