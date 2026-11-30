@@ -59,11 +59,11 @@ To enable computationally ready data management, `Battflow` is designed for dire
 
 # Research impact statement
 
-`Battflow` has already been actively used despite its relatively recent development. It is currently the primary workflow employed for the computational data generation of nearly 100 electrolyte formulations as part of a combined experimental–computational dataset extracted from the literature using large language models (LLMs), which is close to public release. In addition, one scientific publication in which `Battflow` was used to simulate Ca-ion battery electrolytes has already been published [@Luo2026], and a preprint is available online [@Soni2025].
+`Battflow` has already been actively used despite its relatively recent development. It is currently the primary workflow employed for the computational data generation of nearly 100 electrolyte formulations as part of a combined experimental–computational dataset extracted from the literature using large language models (LLMs). This dataset is a separate research output that is currently maintained within the research project and has not yet been publicly released. In addition, one scientific publication in which `Battflow` was used to simulate Ca-ion battery electrolytes has already been published [@Luo2026], and a preprint is available online [@Soni2025].
 
-The package has additionally attracted contributions from a developer beyond the main author (\@neubifx). Beyond research applications, components of the workflow have been adapted into Jupyter notebooks for undergraduate Chemistry teaching, enabling students to construct molecular dynamics simulation boxes, execute simulations, perform analysis, and visualise results within a single environment.
+The package has additionally attracted contributions from a developer beyond the main author (@neubifx).
 
-Together, these applications demonstrate that `Battflow` serves both as an accessible entry point for experimentalists and early-career researchers new to computational methods, and as a scalable tool for high-throughput data generation in battery electrolyte research.
+Together, these applications demonstrate that `Battflow` serves as an accessible tool for researchers working with computational methods and as a scalable workflow for high-throughput data generation in battery electrolyte research.
 
 # Usage and availability
 
