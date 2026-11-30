@@ -82,7 +82,7 @@ A `.json` example input file, which should be uploaded to MongoDB as a document,
 
 The molecular dynamics workflow consists of: (1) generation of GAFF2 force fields for the molecular components through ACPYPE [@SousadaSilva2012]; (2) construction of the electrolyte box; (3) execution of minimisation, equilibration, and production molecular dynamics runs using GROMACS [@abraham_2025_17671776]; and (4) extraction and uploading of diffusion properties and solvation structure statistics to MongoDB. DFT simulations using ORCA [@ORCA] are subsequently performed for the three most populated solvation clusters identified during the molecular dynamics simulations. HOMO, LUMO, and HOMO–LUMO gap energies are calculated for both the complete solvation clusters and their isolated molecular components. After the analysis is completed, the results are uploaded back to MongoDB.
 
-`Battflow` is available for under the GPL-3.0 licence. Additional documentation is available in the repository and is continuously updated.
+`Battflow` is available under the GPL-3.0 licence. Additional documentation is available in the repository and is continuously updated.
 
 # AI usage disclosure
 
