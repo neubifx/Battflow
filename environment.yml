@@ -6,7 +6,5 @@ channels:
 dependencies:
   - python=3.11
   - pip
-  - acpype
-
-
-
+  - acpype=2023.10.27
+  - numpy>=1.26,<2
