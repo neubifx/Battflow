@@ -158,51 +158,17 @@ Supported solute ions currently include:
 
 Before running Battflow, users must set up a MongoDB database and collection, either through a local MongoDB installation or [MongoDB Atlas](https://www.mongodb.com/products/platform/atlas-database), and configure the corresponding connection details in `custom_battflow.yaml`. Battflow retrieves electrolyte compositions from this collection, which must be populated with input documents before running the workflow. Further information on setting up MongoDB and importing JSON documents is available in the [official MongoDB documentation](https://www.mongodb.com/docs/) and the [mongoimport documentation](https://www.mongodb.com/docs/database-tools/mongoimport/).
 
-The repository includes an example input file, [`new_reference.json`](new_reference.json), illustrating the expected electrolyte document structure. Users can prepare their own JSON documents following the structure described below and import them into the configured MongoDB collection.
-
 The JSON input document is organised into three main input fields:
 
-- **`components`** contains the names of the electrolyte species, categorised as `molecules`, `anions`, `cations` (molecular cations), and `ions` (atomic ions). **Important:** For `ions`, users must provide the correct elemental symbols (not case-sensitive - e.g., `Li`, `Na`, `K`, `Ca`, or `Zn`), as these identifiers are used to select the corresponding predefined topology files.
+- **`components`** contains the names of the electrolyte species, categorised as `molecules`, `anions`, `cations` (molecular cations), and `ions` (atomic ions). **Important:** For `ions`, users must provide the correct elemental symbols (e.g., `Li`, `Na`, `K`, `Ca`, or `Zn`), as these identifiers are used to select the corresponding predefined topology files. Ion identifiers are converted to lowercase during topology generation.
 - **`smiles`** contains the corresponding SMILES representations of the molecular species (`molecules`, `anions`, and `cations`). Atomic ions do not require SMILES representations because Battflow identifies them using their elemental symbols in `components.ions` and assigns predefined topology files.
 - **`concentrations`** specifies the concentrations of all electrolyte species, including atomic ions, following the same ordering as their corresponding entries in `components`.
 
 Multiple atomic ions can be specified in `components.ions`, with their corresponding concentrations in `concentrations.ions`. The optional `--solute-ion` command-line argument selects the target ion (default is Li) for MD analysis without changing the electrolyte composition defined in MongoDB.
 
-The following example contains an electrolyte composition with ethylene carbonate (EC), ethyl methyl carbonate (EMC), hexafluorophosphate (PF6), methylimidazolium and lithium.
-
-```json
-{
-  "components": {
-    "molecules": ["ec", "emc"],
-    "anions": ["pf6"],
-    "cations": ["methylimidazolium"],
-    "ions": ["li"]
-  },
-  "smiles": {
-    "molecules": ["C1COC(=O)O1", "COC(=O)OCC"],
-    "anions": ["F[P-](F)(F)(F)(F)F"],
-    "cations": ["C[N+]1=CNC=C1"]
-  },
-  "concentrations": {
-    "molecules": ["1M", "0.8M"],
-    "anions": ["1.2M"],
-    "cations": ["0.2M"],
-    "ions": ["1M"]
-  },
-  "simulation_data": {
-    "diffusion_coefficients": null,
-    "transference_number": null,
-    "solvation_statistics": null,
-    "coordination_number": null,
-    "pairing_percentage": null,
-    "dft_energies": null
-  }
-}
-```
+An example electrolyte formulation following this structure is provided in [`new_reference.json`](new_reference.json). The file can be imported into the configured MongoDB collection before running Battflow.
 
 The `simulation_data` fields are initially set to `null` to indicate properties that have not yet been calculated. Battflow populates these fields with the calculated results during workflow execution.
-
-MongoDB can automatically generate the document's `_id` during import.
 
 ---
 
